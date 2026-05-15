@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1020" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Impostor Inuman" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <title>Impostor Inuman</title>
+  <style>
+    :root{
+      --bg:#070b16;--panel:#151b2b;--panel2:#1d2438;--text:#f8fafc;--muted:#b8c1d6;--line:rgba(255,255,255,.14);
+      --accent:#ffb020;--accent2:#ff6b6b;--good:#4ade80;--danger:#fb7185;--tagalog:#ffe58a;--shadow:0 22px 80px rgba(0,0,0,.42);
+      --radius:28px;
+    }
+    *{box-sizing:border-box;-webkit-tap-highlight-color:transparent} html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,Arial,sans-serif;overscroll-behavior:none;touch-action:manipulation}
+    body{background:
+      radial-gradient(circle at 10% 8%,rgba(255,176,32,.28),transparent 28%),
+      radial-gradient(circle at 92% 88%,rgba(255,76,118,.30),transparent 30%),
+      radial-gradient(circle at 50% 0%,rgba(76,112,255,.18),transparent 34%),var(--bg);}
+    button,input,select{font:inherit} button{border:0;cursor:pointer;color:var(--text);touch-action:manipulation;user-select:none} .app{min-height:100svh;padding:env(safe-area-inset-top) max(18px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(18px,env(safe-area-inset-left));display:flex;flex-direction:column}
+    .top{height:82px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{display:flex;align-items:center;gap:14px;font-weight:950;font-size:clamp(22px,2.2vw,32px)}.logo{width:54px;height:54px;border-radius:17px;background:linear-gradient(135deg,#ffb020,#ff6b6b);display:grid;place-items:center;font-size:28px;box-shadow:0 14px 38px rgba(255,126,40,.32)}.pill{border:1px solid var(--line);background:rgba(255,255,255,.08);border-radius:999px;padding:12px 18px;color:var(--muted);font-weight:850;white-space:nowrap}.screen{display:none;flex:1}.screen.active{display:flex}.card{width:min(1180px,100%);margin:auto;background:linear-gradient(145deg,rgba(255,255,255,.105),rgba(255,255,255,.045));border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:clamp(22px,4vw,54px);backdrop-filter:blur(22px)}
+    h1{font-size:clamp(42px,6vw,82px);line-height:.92;margin:0 0 18px;letter-spacing:-.06em}.subtitle{font-size:clamp(17px,2.1vw,25px);line-height:1.5;color:var(--muted);margin:0 0 30px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.field{display:flex;flex-direction:column;gap:9px}.field label{font-weight:900;color:#dfe5f2;font-size:18px}.field input,.field select{width:100%;background:rgba(255,255,255,.12);border:1px solid var(--line);color:var(--text);border-radius:20px;padding:18px 20px;min-height:64px;outline:none}.field input:focus,.field select:focus{border-color:rgba(255,176,32,.75);box-shadow:0 0 0 4px rgba(255,176,32,.13)}select option{background:#111827;color:#fff}.section{margin-top:18px;padding:20px;border:1px solid var(--line);border-radius:24px;background:rgba(255,255,255,.055)}.players{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}.actions{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:24px}.btn{min-height:66px;border-radius:20px;font-weight:950;font-size:20px;background:rgba(255,255,255,.12);border:1px solid var(--line);box-shadow:0 12px 30px rgba(0,0,0,.22)}.btn.primary{background:linear-gradient(135deg,#ffb020,#ff9f0a);color:#111827;box-shadow:0 18px 50px rgba(255,176,32,.30)}.btn.danger{background:rgba(251,113,133,.14);border-color:rgba(251,113,133,.35)}.btn:active{transform:scale(.985)}.btn[disabled]{opacity:.55;cursor:not-allowed;transform:none}.small{font-size:14px;color:var(--muted);line-height:1.45}.tag{display:inline-flex;align-items:center;gap:8px;color:var(--tagalog);font-weight:950;letter-spacing:.08em;text-transform:uppercase;font-size:14px}.notice{margin-top:16px;padding:16px 18px;border-radius:18px;background:rgba(255,255,255,.08);border:1px solid var(--line);color:var(--muted)}
+    .reveal-card{text-align:center;width:min(1240px,100%)}.avatar{margin:0 auto 26px;width:114px;height:114px;border-radius:30px;background:linear-gradient(135deg,#ffb020,#ff6b6b);display:grid;place-items:center;color:#111827;font-size:52px;font-weight:1000;box-shadow:0 18px 60px rgba(255,119,80,.28)}.player-name{font-size:clamp(52px,7vw,96px);font-weight:1000;letter-spacing:-.07em;line-height:.9;margin-bottom:26px}.role-box{border:1px solid rgba(251,113,133,.55);background:linear-gradient(135deg,rgba(251,113,133,.16),rgba(255,176,32,.05));border-radius:26px;padding:34px 22px;margin:18px auto;max-width:1000px}.role-label{color:var(--tagalog);font-size:17px;font-weight:950;letter-spacing:.28em;text-transform:uppercase}.role{font-size:clamp(54px,7.5vw,108px);font-weight:1000;letter-spacing:-.06em;margin-top:8px}.word{font-size:clamp(58px,8vw,118px);font-weight:1000;letter-spacing:-.07em;text-transform:lowercase;margin:10px 0}.hints{max-width:980px;margin:18px auto;text-align:left;padding:24px 26px;border-radius:24px;background:linear-gradient(135deg,rgba(255,176,32,.13),rgba(251,113,133,.10));border:1px solid rgba(255,176,32,.34)}.hints h3{margin:0 0 12px;color:#ffe8a6;font-size:23px}.hints ul{margin:0;padding-left:24px;color:#f3f4f6;font-size:22px;line-height:1.55}.help{font-size:22px;color:var(--muted);line-height:1.5}.secret-note{display:inline-block;margin-top:18px;padding:14px 18px;border-radius:18px;color:#ffd1dc;background:rgba(251,113,133,.14);border:1px solid rgba(251,113,133,.32);font-weight:850}.progress{height:12px;background:rgba(255,255,255,.10);border-radius:999px;overflow:hidden;margin-top:18px}.progress span{display:block;height:100%;background:linear-gradient(90deg,#ffb020,#ff6b6b);width:0%}.vote-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}.vote-btn{padding:22px;border-radius:22px;background:rgba(255,255,255,.10);border:1px solid var(--line);text-align:left}.vote-btn strong{display:block;font-size:26px}.vote-btn span{color:var(--muted)}.result{display:grid;gap:18px}.result-line{padding:22px;border-radius:24px;background:rgba(255,255,255,.08);border:1px solid var(--line);font-size:24px}.result-line b{color:var(--tagalog)}
+    .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);opacity:0;pointer-events:none;background:rgba(15,23,42,.95);border:1px solid var(--line);border-radius:999px;padding:14px 20px;font-weight:850;box-shadow:var(--shadow);transition:.22s}.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+    @media (max-width:760px){.top{height:72px}.pill{display:none}.grid,.players,.actions,.vote-grid{grid-template-columns:1fr}.card{border-radius:24px;padding:22px}.player-name{font-size:48px}.role{font-size:54px}.word{font-size:58px}.hints ul,.help{font-size:18px}.avatar{width:86px;height:86px;border-radius:24px;font-size:40px}.btn{min-height:60px;font-size:18px}}
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <div class="brand"><div class="logo">🥂</div><span>Impostor Inuman</span></div>
+      <div class="pill">English UI · Tagalog words & hints</div>
+    </header>
+
+    <section id="setup" class="screen active">
+      <div class="card">
+        <h1>Game Setup</h1>
+        <p class="subtitle">Instructions are in English. The secret words and Impostor hints are in Tagalog, so everyone guesses using Tagalog clues.</p>
+        <div class="grid">
+          <div class="field"><label>Number of Players</label><select id="playerCount"></select></div>
+          <div class="field"><label>Number of Impostors</label><select id="impostorCount"><option value="1">1 Impostor</option><option value="2">2 Impostors</option></select></div>
+        </div>
+        <div class="section">
+          <div class="grid">
+            <div class="field"><label>Topic Pack</label><select id="topicPack"></select></div>
+            <div class="field"><label>Round Style</label><select id="roundStyle"><option value="classic">Classic: discuss then vote</option><option value="inuman">Inuman: wrong guess drinks</option></select></div>
+          </div>
+          <p class="small">Tip: for dinner or drinking sessions, 5–8 players with 1 Impostor feels the smoothest.</p>
+        </div>
+        <div class="section">
+          <div class="tag">Player Names</div>
+          <div id="playersBox" class="players"></div>
+        </div>
+        <div class="actions"><button class="btn primary" id="startBtn">Generate Roles</button><button class="btn" id="quickBtn">Auto-fill Names</button></div>
+        <div class="notice">How to play: pass the iPad one by one. Each player reads their screen privately, then taps the button and passes it to the next player.</div>
+      </div>
+    </section>
+
+    <section id="cover" class="screen">
+      <div class="card reveal-card">
+        <div class="avatar" id="coverAvatar">A</div>
+        <h1 id="coverName">Player</h1>
+        <p class="subtitle">Only this player should look at the screen. Everyone else should look away.</p>
+        <button class="btn primary" id="showRoleBtn">Show My Role</button>
+        <div class="progress"><span id="progressBar"></span></div>
+      </div>
+    </section>
+
+    <section id="reveal" class="screen">
+      <div class="card reveal-card">
+        <div class="avatar" id="avatar">A</div>
+        <div class="player-name" id="playerName">Player</div>
+        <div class="role-box">
+          <div class="role-label">Your Role</div>
+          <div class="role" id="roleText">PLAYER</div>
+        </div>
+        <div id="normalBox">
+          <div class="role-label">Secret Tagalog Word</div>
+          <div class="word" id="secretWord">salita</div>
+          <p class="help">Remember the word. Describe it carefully later without saying the exact word.</p>
+        </div>
+        <div id="impostorBox" style="display:none">
+          <div class="hints">
+            <h3>💡 Mga Pahiwatig para sa Impostor</h3>
+            <ul id="hintList"></ul>
+          </div>
+          <p class="help">You do not get the exact Tagalog word. Use the Tagalog hints, listen carefully, and blend in.</p>
+        </div>
+        <div class="secret-note">After reading your role, tap the button and pass the iPad to the next player.</div>
+        <div class="actions" style="max-width:760px;margin-left:auto;margin-right:auto"><button class="btn primary" id="nextBtn">Hide & Next Player</button><button class="btn danger" id="restartFromReveal">Restart</button></div>
+      </div>
+    </section>
+
+    <section id="discussion" class="screen">
+      <div class="card">
+        <h1>Discussion Round</h1>
+        <p class="subtitle">Everyone has seen their private screen. Talk naturally, ask questions, and try to find the Impostor.</p>
+        <div class="section">
+          <div class="tag">Suggested Flow</div>
+          <p class="subtitle" style="margin-top:12px;margin-bottom:0">1. Each player gives one short description. 2. Ask follow-up questions. 3. Vote for the person who sounds suspicious.</p>
+        </div>
+        <div class="actions"><button class="btn primary" id="goVoteBtn">Start Voting</button><button class="btn" id="newRoundBtn">New Round</button></div>
+      </div>
+    </section>
+
+    <section id="vote" class="screen">
+      <div class="card">
+        <h1>Vote the Impostor</h1>
+        <p class="subtitle">Tap the player who received the most votes from the group.</p>
+        <div id="voteGrid" class="vote-grid"></div>
+      </div>
+    </section>
+
+    <section id="result" class="screen">
+      <div class="card">
+        <h1>Result</h1>
+        <div class="result">
+          <div class="result-line" id="resultMain"></div>
+          <div class="result-line">Secret Tagalog word: <b id="resultWord"></b></div>
+          <div class="result-line">Impostor: <b id="resultImpostor"></b></div>
+        </div>
+        <div class="actions"><button class="btn primary" id="playAgainBtn">Play Again</button><button class="btn" id="samePlayersBtn">Same Players, New Word</button></div>
+      </div>
+    </section>
+  </main>
+  <div class="toast" id="toast"></div>
+
+  <script>
+  (()=>{
+    'use strict';
+    const $=id=>document.getElementById(id);
+    const screens=['setup','cover','reveal','discussion','vote','result'];
+    const topics={
+      food:{label:'Food & Drinks',items:[
+        {w:'adobo',h:['Ulam na may toyo at suka.','Karaniwang niluluto sa bahay.','Madalas kainin kasama ng kanin.']},
+        {w:'sinigang',h:['Maasim na sabaw.','May gulay at karne o isda.','Masarap kainin kapag maulan.']},
+        {w:'sisig',h:['Mainit na pulutan.','Karaniwang nasa sizzling plate.','May calamansi at sibuyas.']},
+        {w:'lechon',h:['Malutong ang balat.','Madalas sa handaan.','Buong baboy ang karaniwang itsura.']},
+        {w:'halo-halo',h:['Malamig na panghimagas.','Maraming sangkap at yelo.','May leche flan o ube sa ibabaw.']},
+        {w:'pulutan',h:['Kinakain habang umiinom.','Puwedeng maalat o maanghang.','Madalas nasa gitna ng mesa.']},
+        {w:'tagay',h:['Salitang gamit sa inuman.','Ipinapasa sa kasama.','May kinalaman sa pag-inom.']},
+        {w:'isaw',h:['Street food na iniihaw.','Madalas may suka.','Tinutusok sa stick.']}
+      ]},
+      party:{label:'Party & Barkada',items:[
+        {w:'karaoke',h:['May mikropono.','Palitan sa pagkanta.','Sikat sa party at handaan.']},
+        {w:'sayawan',h:['Ginagawa kapag may tugtog.','Kailangan ng galaw ng katawan.','Madalas sa party o club.']},
+        {w:'tsismis',h:['Kuwentong umiikot sa barkada.','Minsan sikreto o chika.','Mabilis kumalat.']},
+        {w:'tropa',h:['Kasama sa lakad.','Malapit na kaibigan.','Karaniwang kausap sa chat.']},
+        {w:'biruan',h:['Nagpapatawa sa grupo.','Puwedeng may asaran.','Hindi dapat sobra para masaya.']},
+        {w:'lasing',h:['Nangyayari kapag sobra ang inom.','Puwedeng maingay o antukin.','Kailangan ng tubig pagkatapos.']},
+        {w:'ambagan',h:['Hati-hati sa bayad.','Ginagawa bago o pagkatapos kumain.','Madalas sa barkada.']},
+        {w:'videoke',h:['Parang karaoke.','May score minsan.','Paborito sa salu-salo.']}
+      ]},
+      travel:{label:'Travel & Places',items:[
+        {w:'beach',h:['May buhangin at dagat.','Puwedeng mag-swimming.','Madalas puntahan kapag summer.']},
+        {w:'palengke',h:['Lugar ng bilihan.','Maraming pagkain at tao.','Puwedeng tumawad.']},
+        {w:'jeepney',h:['Sasakyang pampubliko.','Makukulay ang disenyo.','May bayad na ipinapasa.']},
+        {w:'tricycle',h:['Maliit na sasakyan.','Karaniwang pang-short distance.','May sidecar.']},
+        {w:'mall',h:['Maraming tindahan.','Malamig sa loob.','Puwedeng kumain, mamili, o manood.']},
+        {w:'probinsya',h:['Mas tahimik kaysa siyudad.','Madalas may bukid o dagat.','Puwedeng bakasyonan.']},
+        {w:'ilog',h:['Dumadaloy na tubig.','Hindi dagat.','Puwedeng may tulay.']},
+        {w:'bundok',h:['Mataas na lugar.','Puwedeng akyatin.','Maganda ang tanawin sa taas.']}
+      ]},
+      random:{label:'Random Fun',items:[
+        {w:'selpon',h:['Ginagamit pang-chat.','Laging hinahanap kapag nawawala.','May camera at apps.']},
+        {w:'kilig',h:['Pakiramdam kapag may sweet moment.','Madalas sa crush o jowa.','Puwedeng mapangiti bigla.']},
+        {w:'antok',h:['Pakiramdam kapag gusto matulog.','Madalas pagkatapos kumain o uminom.','Kalaban ng puyat.']},
+        {w:'payong',h:['Ginagamit kapag umuulan.','Puwede rin sa araw.','Binubuksan sa labas.']},
+        {w:'sapatos',h:['Isinusuot sa paa.','Ginagamit kapag lalabas.','May iba’t ibang style.']},
+        {w:'pera',h:['Ginagamit pambayad.','Madalas nauubos.','Puwedeng cash o digital.']},
+        {w:'jowa',h:['Romantic partner.','Madalas ka-chat.','Puwedeng pagselosan.']},
+        {w:'utang',h:['Hiniram na kailangang bayaran.','Minsan nakakalimutan.','Madalas usapan sa barkada.']}
+      ]}
+    };
+    const state={players:[],roles:[],index:0,item:null,impostors:[]};
+    function show(id){screens.forEach(s=>$(s).classList.toggle('active',s===id));}
+    function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1800)}
+    function shuffle(a){const x=[...a];for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x}
+    function initials(n){return (n||'P').trim().slice(0,1).toUpperCase()}
+    function bind(id,fn){$(id).addEventListener('click',e=>{e.preventDefault();fn(e)},{passive:false})}
+    function init(){for(let i=3;i<=12;i++)$('playerCount').insertAdjacentHTML('beforeend',`<option value="${i}" ${i===5?'selected':''}>${i} Players</option>`);Object.keys(topics).forEach(k=>$('topicPack').insertAdjacentHTML('beforeend',`<option value="${k}">${topics[k].label}</option>`));$('playerCount').addEventListener('change',renderPlayers);renderPlayers();bind('quickBtn',()=>{document.querySelectorAll('.pname').forEach((inp,i)=>inp.value=['Rona','Kim','Jay','Mia','Carlo','Ana','Paolo','Lia','Mark','Bea','Nico','Ella'][i]||`Player ${i+1}`)});bind('startBtn',start);bind('showRoleBtn',showRole);bind('nextBtn',next);bind('restartFromReveal',()=>show('setup'));bind('goVoteBtn',renderVote);bind('newRoundBtn',()=>show('setup'));bind('playAgainBtn',()=>show('setup'));bind('samePlayersBtn',()=>{prepareRound(state.players);state.index=0;showCover()});if('serviceWorker'in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}}
+    function renderPlayers(){const n=+$('playerCount').value;const box=$('playersBox');const old=[...document.querySelectorAll('.pname')].map(i=>i.value);box.innerHTML='';for(let i=0;i<n;i++){box.insertAdjacentHTML('beforeend',`<div class="field"><label>Player ${i+1}</label><input class="pname" autocomplete="off" placeholder="Name" value="${old[i]||''}"></div>`)}const imp=$('impostorCount');imp.innerHTML='<option value="1">1 Impostor</option>';if(n>=6)imp.insertAdjacentHTML('beforeend','<option value="2">2 Impostors</option>')}
+    function start(){const names=[...document.querySelectorAll('.pname')].map((i,idx)=>i.value.trim()||`Player ${idx+1}`);if(new Set(names.map(n=>n.toLowerCase())).size!==names.length){toast('Please use different player names.');return}prepareRound(names);state.index=0;showCover()}
+    function prepareRound(names){state.players=names;const pack=topics[$('topicPack').value];state.item=pack.items[Math.floor(Math.random()*pack.items.length)];const impCount=Math.min(+$('impostorCount').value,names.length-2);const impIdx=shuffle([...Array(names.length).keys()]).slice(0,impCount);state.impostors=impIdx;state.roles=names.map((n,i)=>({name:n,impostor:impIdx.includes(i)}));}
+    function showCover(){const r=state.roles[state.index];$('coverAvatar').textContent=initials(r.name);$('coverName').textContent=r.name;$('progressBar').style.width=`${(state.index/state.players.length)*100}%`;show('cover')}
+    function showRole(){const r=state.roles[state.index];$('avatar').textContent=initials(r.name);$('playerName').textContent=r.name;$('roleText').textContent=r.impostor?'IMPOSTOR':'PLAYER';$('normalBox').style.display=r.impostor?'none':'block';$('impostorBox').style.display=r.impostor?'block':'none';$('secretWord').textContent=state.item.w;$('hintList').innerHTML=state.item.h.map(h=>`<li>${h}</li>`).join('');show('reveal')}
+    function next(){state.index++;if(state.index>=state.roles.length){$('progressBar').style.width='100%';show('discussion')}else showCover()}
+    function renderVote(){const grid=$('voteGrid');grid.innerHTML='';state.players.forEach((p,i)=>{const b=document.createElement('button');b.className='vote-btn';b.innerHTML=`<strong>${p}</strong><span>Tap to reveal result</span>`;b.addEventListener('click',()=>result(i));grid.appendChild(b)});show('vote')}
+    function result(voted){const correct=state.impostors.includes(voted);$('resultMain').innerHTML=correct?'✅ Correct! The group found the Impostor.':'❌ Not the Impostor. The Impostor survived this round.';$('resultWord').textContent=state.item.w;$('resultImpostor').textContent=state.impostors.map(i=>state.players[i]).join(', ');show('result')}
+    document.addEventListener('DOMContentLoaded',init);
+  })();
+  </script>
+</body>
+</html>
